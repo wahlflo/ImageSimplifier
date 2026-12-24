@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # The project has no Python dependencies, only the workflows use external actions.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
