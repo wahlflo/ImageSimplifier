@@ -13,6 +13,8 @@ python -m image_simplifier
 The browser opens with three views: the original, the result and the color groups in
 random colors. Everything runs locally, no images are sent to the internet.
 
+![The web app showing the original, the result and the color groups side by side](docs/screenshot.png)
+
 | Slider                 | Effect                                                                                                                      |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Color tolerance        | The higher the value, the more different the colors that are merged.                                                        |
