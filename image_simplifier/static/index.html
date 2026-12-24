@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Simplifier</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <label class="button primary">
+        Open PNG
+        <input id="file" type="file" accept="image/png" />
+      </label>
+
+      <form id="settings">
+        <div class="setting">
+          <div class="setting-header">
+            <label for="tolerance">Color tolerance</label>
+            <button
+              class="info"
+              type="button"
+              aria-label="Help for Color tolerance"
+              aria-describedby="tolerance-help"
+            >
+              i
+            </button>
+            <div id="tolerance-help" class="tooltip" role="tooltip">
+              <p>Sets how similar colors must be to be turned into one single color.</p>
+              <p><strong>To the right:</strong> Colors that differ more are merged too, so the image ends up with fewer colors.</p>
+              <p><strong>To the left:</strong> Only nearly identical colors are merged, so more shades are kept.</p>
+              <p><strong>Tip:</strong> Start with this slider and watch the image on the right. Areas with the same color there belong together.</p>
+            </div>
+            <output for="tolerance"></output>
+          </div>
+          <input id="tolerance" name="tolerance" type="range" min="1" max="60" value="12" />
+        </div>
+        <div class="setting">
+          <div class="setting-header">
+            <label for="edge_reach">Edge cleanup</label>
+            <button
+              class="info"
+              type="button"
+              aria-label="Help for Edge cleanup"
+              aria-describedby="edge_reach-help"
+            >
+              i
+            </button>
+            <div id="edge_reach-help" class="tooltip" role="tooltip">
+              <p>Where two colors meet, there is often a narrow, blurry strip of in-between shades. This slider removes it to make the edge sharp.</p>
+              <p><strong>To the right:</strong> Wider strips disappear too.</p>
+              <p><strong>Far left (0):</strong> Edges stay as they are.</p>
+              <p><strong>Tip:</strong> If thin lines or narrow areas get lost, move the slider further to the left.</p>
+            </div>
+            <output for="edge_reach"></output>
+          </div>
+          <input id="edge_reach" name="edge_reach" type="range" min="0" max="5" value="2" />
+        </div>
+        <div class="setting">
+          <div class="setting-header">
+            <label for="min_region_size">Remove specks</label>
+            <button
+              class="info"
+              type="button"
+              aria-label="Help for Remove specks"
+              aria-describedby="min_region_size-help"
+            >
+              i
+            </button>
+            <div id="min_region_size-help" class="tooltip" role="tooltip">
+              <p>Removes small specks of color. They take on the color of the area next to them.</p>
+              <p><strong>To the right:</strong> Larger specks disappear too.</p>
+              <p><strong>Far left (0):</strong> All specks are kept.</p>
+              <p><strong>Tip:</strong> If small details such as eyes or dots disappear, move the slider further to the left.</p>
+            </div>
+            <output for="min_region_size"></output>
+          </div>
+          <input id="min_region_size" name="min_region_size" type="range" min="0" max="200" value="12" />
+        </div>
+        <div class="setting">
+          <div class="setting-header">
+            <label for="alpha_threshold">Transparency threshold</label>
+            <button
+              class="info"
+              type="button"
+              aria-label="Help for Transparency threshold"
+              aria-describedby="alpha_threshold-help"
+            >
+              i
+            </button>
+            <div id="alpha_threshold-help" class="tooltip" role="tooltip">
+              <p>Decides what happens to see-through parts, for example at soft edges or shadows. Afterwards, every part is either fully visible or fully transparent.</p>
+              <p><strong>To the right:</strong> More see-through parts disappear.</p>
+              <p><strong>To the left:</strong> More see-through parts stay and become fully visible.</p>
+              <p><strong>Tip:</strong> This slider has no effect on images without see-through parts.</p>
+            </div>
+            <output for="alpha_threshold"></output>
+          </div>
+          <input id="alpha_threshold" name="alpha_threshold" type="range" min="1" max="255" value="128" />
+        </div>
+        <button id="recalculate" type="button" disabled>Recalculate</button>
+      </form>
+
+      <p id="status" role="status">
+        Open a PNG file or drag it into this window.
+      </p>
+    </header>
+
+    <main>
+      <figure>
+        <figcaption>Original</figcaption>
+        <div class="viewport"><img id="original" alt="Original image" hidden /></div>
+      </figure>
+      <figure>
+        <figcaption>Result</figcaption>
+        <div class="viewport"><img id="result" alt="Simplified image" hidden /></div>
+        <button id="save" type="button" disabled>Save result</button>
+      </figure>
+      <figure>
+        <figcaption>Color groups (random colors)</figcaption>
+        <div class="viewport">
+          <img id="clusters" alt="Color groups in random colors" hidden />
+        </div>
+        <button id="shuffle" type="button" disabled>Shuffle colors</button>
+      </figure>
+    </main>
+
+    <footer>Mouse wheel: zoom · Drag: move – applies to all three views</footer>
+  </body>
+</html>
