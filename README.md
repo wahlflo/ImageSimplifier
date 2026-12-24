@@ -47,3 +47,8 @@ Interlaced PNG files are not supported.
 ```
 python -m unittest
 ```
+
+## License
+
+[BSD Zero Clause License](LICENSE): use, change and share this software for any purpose,
+without any conditions.
